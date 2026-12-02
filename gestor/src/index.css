@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: #a02938;
+}
+:root {
+  --background:#f4f6ef;
+  --foreground:#192f25;
+  --card:#fffefa;
+  --primary:#244c38;
+  --primary-foreground:#fffdf5;
+  --secondary:#eaf1e8;
+  --border:#d9e2d8;
+  --ring:#769980;
+  --muted-foreground:#4e6357;
+}
+body { background: var(--background); color: var(--foreground); font-family: "Segoe UI", system-ui, sans-serif; }
+button { cursor:pointer; }
+.hero {
+  position:relative; isolation:isolate; overflow:hidden; min-height:178px;
+  background:linear-gradient(116deg,#1d3c30,#305941); color:#fffef0; border-radius:19px;
+}
+.hero::before {
+  content:""; position:absolute; z-index:-1; right:-65px; top:-155px;
+  width:420px; height:420px; transform:rotate(15deg); border-radius:27%;
+  border:1px solid #89a88755; box-shadow:0 0 0 24px #89a88719,0 0 0 52px #89a88717,0 0 0 92px #89a8870c;
+}
+.panel { border-radius:14px; box-shadow:0 7px 22px #253b3010; }
+.categoria { display:inline-block; padding:.22rem .48rem; border-radius:6px; font-size:.72rem; font-weight:650; background:#eee6db; color:#67462f; }
+.categoria[data-categoria="Bebidas"] { background:#e0ede4; color:#2e5a42; }
+.categoria[data-categoria="Frescos"] { background:#e8efda; color:#4b5b2a; }
+.categoria[data-categoria="Limpieza"] { background:#e3eaf1; color:#36556f; }
+.campo-categoria {
+  width:100%; min-width:0; height:2.25rem; padding:0 .65rem; border:1px solid var(--border);
+  border-radius:6px; background:var(--card); color:var(--foreground); font-size:.875rem;
+}
+.campo-categoria:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+[aria-invalid=true] { border-color:#bd5967; }
